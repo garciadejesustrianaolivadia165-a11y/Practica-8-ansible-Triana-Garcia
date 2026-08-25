@@ -18,90 +18,99 @@ mismo día de la semana.
 
 ---
 
-## Opción A — App gratis en Android (automático de verdad)
+# PASO A PASO EN EL CELULAR (Android)
 
-Sirve cualquier programador de mensajes con permiso de Accesibilidad. Gratis y sin suscripción:
+Tiempo total: unos 25 minutos. Hazlo en este orden, no te saltes el paso 3.
 
-- **SKEDit** (el más usado, permite repetición personalizada)
-- **AutoResponder for WA** → menú `⋮` > `Automation` > `Schedule` (el que ya tienes)
-- **Do It Later**
+## PASO 1 — Dejar la app en condiciones (5 min)
 
-### Configuración
+Sin esto la app se ve configurada pero no envía nada.
 
-1. Instala la app y **concede el permiso de Accesibilidad** cuando lo pida. Sin ese permiso la app
-   abre el chat pero **no toca el botón de enviar**: se queda a medias.
-2. Desactiva la optimización de batería para esa app
-   (`Ajustes > Apps > [la app] > Batería > Sin restricciones`). Si Android la duerme, no envía.
-3. Enciende el switch principal (en AutoResponder, el de arriba en `Automation`).
-4. Crea **6 programaciones** con el botón `+`, todas con:
-   - **Contacto/Grupo**: `Reportes de Incidentes(FINDE)`
-   - **Hora**: 9:00 AM
-   - **Repetición**: `Custom` / `Personalizado` → **cada 21 días** (o "cada 3 semanas")
+1. Abre **AutoResponder for WA** > menú `⋮` > `Automation`.
+2. Enciende el **switch de arriba**. Debe quedar en verde/activo.
+3. La app pedirá permisos. Concédelos **todos**, sobre todo:
+   - **Accesibilidad** (`Permitir` > buscar AutoResponder en la lista > activar). Sin este permiso
+     la app abre el chat pero **no pulsa el botón de enviar**.
+   - **Acceso a notificaciones**, si lo pide.
+4. Sal de la app y ve a `Ajustes del teléfono > Aplicaciones > AutoResponder > Batería` y ponlo en
+   **`Sin restricciones`** / `No optimizar`. Si Android la duerme de madrugada, el mensaje de las
+   9:00 AM no sale.
+5. En algunos teléfonos (Xiaomi, Huawei, Oppo, Samsung) hay además un menú de
+   **`Inicio automático`** o `Autostart`: actívalo para AutoResponder.
 
-| # | Persona | Día | Fecha de inicio | Repetir |
-|---|---------|-----|-----------------|---------|
-| 1 | Persona 1 | Sábado | sáb 29 ago 2026 | cada 21 días |
-| 2 | Persona 1 | Domingo | dom 30 ago 2026 | cada 21 días |
-| 3 | Persona 2 | Sábado | sáb 5 sep 2026 | cada 21 días |
-| 4 | Persona 2 | Domingo | dom 6 sep 2026 | cada 21 días |
-| 5 | Persona 3 | Sábado | sáb 12 sep 2026 | cada 21 días |
-| 6 | Persona 3 | Domingo | dom 13 sep 2026 | cada 21 días |
+## PASO 2 — Copiar los 3 números del grupo (3 min)
+
+Los necesitas para que la mención funcione (ver PASO 3).
+
+1. Abre WhatsApp > entra al grupo **Reportes de Incidentes(FINDE)**.
+2. Toca el **nombre del grupo** arriba para abrir la info del grupo.
+3. Baja hasta la lista de **participantes**.
+4. Toca a cada una de las 3 personas y **apunta su número completo**.
+5. Escríbelos **con código de país, sin `+`, sin espacios y sin guiones**:
+   - ❌ `+1 809 123 4567`
+   - ✅ `18091234567`
+
+## PASO 3 — Prueba de 2 minutos (5 min) 🔴 NO TE LO SALTES
+
+Esto verifica lo único que puede fallar en silencio: la mención.
+
+1. En `Automation` toca el botón **`+`**.
+2. **Select Contact/Group** > pestaña de **grupos** > elige `Reportes de Incidentes(FINDE)`
+   **de la lista**. No lo escribas a mano: si el nombre no coincide exacto, no envía.
+3. **Message**: escribe `Prueba @18091234567` (usa tu propio número).
+4. **Date & Time**: la hora actual **+ 2 minutos**.
+5. **Repeat**: `Never` / ninguno.
+6. Guarda con `✓`.
+7. **Deja el teléfono desbloqueado y con internet** y espera.
+
+Resultado esperado: el mensaje llega al grupo y el número aparece **en azul**, con notificación
+directa a esa persona.
+
+- ✅ Si salió azul: perfecto, sigue al PASO 4 usando `@número`.
+- ❌ Si salió como texto normal: tu versión de WhatsApp no convierte el número. Entonces usa el
+  nombre tal cual (`@Ana`) — no notificará, pero se lee igual — o pásate a la **Opción B** de
+  abajo, que sí notifica siempre.
+
+## PASO 4 — Crear las 6 programaciones reales (12 min)
+
+En `Automation` > `+`, repite **6 veces** con estos datos. Todo lo demás igual: grupo
+`Reportes de Incidentes(FINDE)`, hora **9:00 AM**, repetición **cada 21 días**.
+
+| # | Persona | Día | Fecha de inicio |
+|---|---------|-----|-----------------|
+| 1 | Persona 1 | Sábado | sáb 29 ago 2026 |
+| 2 | Persona 1 | Domingo | dom 30 ago 2026 |
+| 3 | Persona 2 | Sábado | sáb 5 sep 2026 |
+| 4 | Persona 2 | Domingo | dom 6 sep 2026 |
+| 5 | Persona 3 | Sábado | sáb 12 sep 2026 |
+| 6 | Persona 3 | Domingo | dom 13 sep 2026 |
+
+En el campo **Repeat**, busca `Custom` / `Personalizado` y pon **cada 3 semanas** (o cada 21 días).
+
+> **Si el menú `Repeat` solo tiene `Never / Daily / Weekly / Monthly`** y ningún intervalo
+> personalizado: **no uses `Weekly`**, porque no rota. Dos salidas:
+> - Instala **SKEDit** (gratis) que sí permite "cada 3 semanas", y haz ahí las 6 programaciones.
+> - O crea las programaciones como **envío único** (`Never`) para los próximos 3 meses: son 18
+>   registros siguiendo el patrón de la tabla sumando 21 días cada vez, y las repones en diciembre.
 
 Resultado: 29–30 ago → Persona 1 · 5–6 sep → Persona 2 · 12–13 sep → Persona 3 ·
-19–20 sep → Persona 1 de nuevo. Y así solo, para siempre.
+19–20 sep → Persona 1 otra vez. Y así solo, para siempre.
 
-> **Si tu app solo ofrece `Weekly` y no acepta intervalos personalizados**: no la pelees. Crea las
-> programaciones como **una sola vez** (sin repetición) para los próximos 2 o 3 meses —son unos
-> 12–18 registros, se hacen en 15 minutos— y repones la tanda cuando se acaben. O usa la Opción B.
+## PASO 5 — Verificar
 
-### Sobre la mención `@Nombre`
-
-La mención azul solo se registra si el nombre se selecciona del desplegable **al escribirlo a
-mano**. Un mensaje enviado por la app va como texto plano, así que el `@` normalmente **no
-notifica**.
-
-Truco que sí suele funcionar: en vez del nombre, escribe **`@` + el número completo sin espacios
-ni signos** de la persona (tal como está guardado en el grupo), por ejemplo `@18091234567`.
-WhatsApp convierte eso en mención real al enviarse.
-
-**Pruébalo una vez** antes de dejarlo corriendo: programa un mensaje para dentro de 2 minutos y
-confirma que a la persona le llega la notificación directa.
-
----
-
-## Opción B — Google Calendar (gratis, a prueba de balas)
-
-Si no quieres depender de permisos de Accesibilidad ni de que Android mate la app, esto nunca
-falla, aunque requiere un toque tuyo:
-
-1. Google Calendar → nuevo evento **sáb 29 ago 2026, 9:00 AM**.
-2. Título: `KPI FINDE — le toca a Persona 1`.
-3. En la descripción pega el texto completo del mensaje.
-4. Repetición: `Personalizado` → **cada 3 semanas**, los sábados.
-5. Notificación: `Al momento del evento`.
-6. Repite para las otras 5 combinaciones de la tabla de arriba.
-
-Cada fin de semana te salta la notificación con el texto ya listo: copiar, pegar, escribir el `@`
-y enviar. 20 segundos.
-
----
-
-## Lo que NO va a funcionar (para que no pierdas tiempo)
-
-- **API oficial de WhatsApp (Cloud API / Twilio / 360dialog)**: además de ser de pago,
-  **no permite enviar mensajes a grupos**. Está diseñada para chats 1 a 1 con clientes.
-- **WhatsApp Business**: sus mensajes automáticos (bienvenida, ausencia) solo aplican a chats
-  individuales, no a grupos, y no son programables por fecha.
-- **iPhone**: Atajos puede abrir WhatsApp con el texto preparado, pero iOS no deja pulsar
-  "enviar" solo. En iPhone la Opción B es la vía realista.
+1. Vuelve a `Automation` y confirma que ves **las 6 programaciones activas**.
+2. Borra la programación de prueba del PASO 3.
+3. Confirma que el **switch de arriba sigue encendido**.
+4. El sábado 29 a las 9:00 AM, revisa que salió. Si no salió, casi siempre es la batería
+   (vuelve al PASO 1.4).
 
 ---
 
 ## Los 6 textos listos para copiar
 
-Reemplaza `Persona 1/2/3` por el número real (`@18091234567`) antes de guardar.
+Reemplaza `@Persona1/2/3` por el número real (`@18091234567`) antes de guardar.
 
-**1 y 2 — Persona 1 (sábado y domingo)**
+**Programaciones 1 y 2 — Persona 1**
 ```
 🚨 Recordatorio KPI
 
@@ -109,7 +118,7 @@ Reemplaza `Persona 1/2/3` por el número real (`@18091234567`) antes de guardar.
 Porfa confirma por aquí cuando lo tengas listo ✅
 ```
 
-**3 y 4 — Persona 2 (sábado y domingo)**
+**Programaciones 3 y 4 — Persona 2**
 ```
 🚨 Recordatorio KPI
 
@@ -117,7 +126,7 @@ Porfa confirma por aquí cuando lo tengas listo ✅
 Porfa confirma por aquí cuando lo tengas listo ✅
 ```
 
-**5 y 6 — Persona 3 (sábado y domingo)**
+**Programaciones 5 y 6 — Persona 3**
 ```
 🚨 Recordatorio KPI
 
@@ -125,8 +134,7 @@ Porfa confirma por aquí cuando lo tengas listo ✅
 Porfa confirma por aquí cuando lo tengas listo ✅
 ```
 
-Si quieres que el del domingo suene distinto (ya es el segundo aviso), cámbialo por:
-
+Para el del domingo, si quieres que suene a segundo aviso:
 ```
 ⏰ Segundo aviso — KPI FINDE
 
@@ -136,11 +144,41 @@ Si ya lo enviaste, ignora este mensaje 🙏
 
 ---
 
-## Checklist antes de darlo por hecho
+## Opción B — Google Calendar (gratis, nunca falla)
 
-- [ ] Permiso de Accesibilidad concedido a la app
-- [ ] Optimización de batería desactivada para la app
-- [ ] Switch principal del AutoResponder encendido
-- [ ] Las 6 programaciones con repetición **cada 21 días** (no `Weekly`)
+Si la app te falla o prefieres no depender de permisos de Accesibilidad. Requiere un toque tuyo,
+pero la mención sí notifica siempre porque la escribes tú.
+
+1. Google Calendar > `+` > evento **sáb 29 ago 2026, 9:00 AM**.
+2. Título: `KPI FINDE — le toca a Persona 1`.
+3. En la **descripción** pega el texto completo del mensaje.
+4. `Repetir` > `Personalizado` > **cada 3 semanas**, sábado.
+5. `Notificación` > `Al momento del evento`.
+6. Repite para las otras 5 filas de la tabla del PASO 4.
+
+Cada fin de semana te salta la notificación con el texto listo: copiar, pegar en el grupo,
+escribir el `@` y tocar el nombre para que se ponga azul, enviar. 20 segundos.
+
+---
+
+## Lo que NO va a funcionar (para que no pierdas tiempo)
+
+- **API oficial de WhatsApp (Cloud API / Twilio / 360dialog)**: además de ser de pago,
+  **no permite enviar mensajes a grupos**. Está diseñada para chats 1 a 1 con clientes.
+- **WhatsApp Business**: sus mensajes automáticos (bienvenida, ausencia) solo aplican a chats
+  individuales, no a grupos, y no son programables por fecha.
+- **iPhone**: AutoResponder no existe en iOS, y Atajos puede abrir WhatsApp con el texto
+  preparado pero no puede pulsar "enviar" solo. En iPhone la única vía real es la **Opción B**.
+
+---
+
+## Checklist
+
+- [ ] Permiso de Accesibilidad concedido
+- [ ] Batería **sin restricciones** para la app
+- [ ] Inicio automático activado (Xiaomi/Huawei/Oppo/Samsung)
+- [ ] Switch principal de `Automation` encendido
+- [ ] Prueba de 2 minutos hecha y la mención salió azul
+- [ ] 6 programaciones con repetición **cada 21 días**, no `Weekly`
 - [ ] Fechas de inicio escalonadas 1 semana entre personas
-- [ ] Prueba de 2 minutos hecha, y la mención llegó como notificación
+- [ ] Programación de prueba borrada
