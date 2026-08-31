@@ -6,75 +6,78 @@ KPI, rotando entre 3 personas cada 3 semanas.
 
 ---
 
-## ⚠️ Corrección importante al plan original
+## ⚠️ Dos correcciones al plan original
 
-El plan de "6 programaciones con repetición **Weekly**" **no rota**. `Weekly` = *todas* las
-semanas. Si creas 6 programaciones semanales, cada fin de semana se disparan las **tres** y el
-grupo recibe 3 mensajes contradictorios.
+**1. `Weekly` no rota.** Weekly = *todas* las semanas. Con 6 programaciones semanales, cada fin de
+semana se disparan las tres y el grupo recibe 3 mensajes contradictorios. Hay que usar repetición
+**cada 3 semanas**, con fechas de inicio escalonadas una semana entre persona y persona.
 
-Para que rote hay que usar repetición **cada 21 días (cada 3 semanas)**, con fechas de inicio
-escalonadas una semana entre persona y persona. 21 es múltiplo de 7, así que siempre cae en el
-mismo día de la semana.
+**2. AutoResponder for WA no programa mensajes.** Verificado en la versión 5.2.5: su menú solo
+tiene `Rules`, `Answer replacements`, `Test your rules`, `Reply history`, `Statistics`, `Settings`
+y `Automation`. No hay ningún `Schedule`. Las **Rules** solo responden a mensajes que *entran*, y
+`Automation` es únicamente un puente para Tasker/MacroDroid que además exige **PREMIUM**.
+
+**MacroDroid tampoco sirve**: su acción `WhatsApp Send` **no admite grupos**, solo contactos
+individuales. Es una limitación de la app, no de configuración.
+
+La app que sí hace esto gratis es **SKEDit**.
 
 ---
 
-# PASO A PASO EN EL CELULAR (Android)
+# PASO A PASO EN EL CELULAR (Android, con SKEDit)
 
-Tiempo total: unos 25 minutos. Hazlo en este orden, no te saltes el paso 3.
+Tiempo total: unos 25 minutos.
 
-## PASO 1 — Dejar la app en condiciones (5 min)
+## PASO 0 — Limpiar
 
-Sin esto la app se ve configurada pero no envía nada.
+Desinstala **AutoResponder for WA** y **MacroDroid**, o simplemente ignóralas. Ninguna puede
+mandar un mensaje programado a un grupo sin pagar.
 
-1. Abre **AutoResponder for WA** > menú `⋮` > `Automation`.
-2. Enciende el **switch de arriba**. Debe quedar en verde/activo.
-3. La app pedirá permisos. Concédelos **todos**, sobre todo:
-   - **Accesibilidad** (`Permitir` > buscar AutoResponder en la lista > activar). Sin este permiso
-     la app abre el chat pero **no pulsa el botón de enviar**.
-   - **Acceso a notificaciones**, si lo pide.
-4. Sal de la app y ve a `Ajustes del teléfono > Aplicaciones > AutoResponder > Batería` y ponlo en
-   **`Sin restricciones`** / `No optimizar`. Si Android la duerme de madrugada, el mensaje de las
-   9:00 AM no sale.
-5. En algunos teléfonos (Xiaomi, Huawei, Oppo, Samsung) hay además un menú de
-   **`Inicio automático`** o `Autostart`: actívalo para AutoResponder.
+## PASO 1 — Instalar y dar permisos a SKEDit (5 min)
+
+1. Play Store > instala **SKEDit**.
+2. Ábrela y regístrate con **Google** o correo.
+3. Elige **WhatsApp** como servicio.
+4. Concede el permiso de **Accesibilidad** cuando lo pida. Sin él, SKEDit abre el chat pero **no
+   pulsa enviar**.
+5. Busca la opción **"Ask before sending" / "Preguntar antes de enviar"** y **apágala**. Si queda
+   encendida, te pide confirmación cada vez y deja de ser automático.
+6. `Ajustes del teléfono > Aplicaciones > SKEDit > Batería` → **`Sin restricciones`**.
+7. En Xiaomi / Huawei / Oppo / Samsung, activa también **`Inicio automático`** para SKEDit.
+
+> **Límite del plan gratis: 5 mensajes programados por día.** Nosotros mandamos **1 por día**
+> (uno el sábado, uno el domingo), así que las 6 programaciones caben de sobra en el plan gratis.
 
 ## PASO 2 — Copiar los 3 números del grupo (3 min)
 
-Los necesitas para que la mención funcione (ver PASO 3).
+Los necesitas para que la mención notifique.
 
-1. Abre WhatsApp > entra al grupo **Reportes de Incidentes(FINDE)**.
-2. Toca el **nombre del grupo** arriba para abrir la info del grupo.
-3. Baja hasta la lista de **participantes**.
-4. Toca a cada una de las 3 personas y **apunta su número completo**.
-5. Escríbelos **con código de país, sin `+`, sin espacios y sin guiones**:
+1. WhatsApp > entra al grupo **Reportes de Incidentes(FINDE)**.
+2. Toca el **nombre del grupo** arriba > baja a la lista de **participantes**.
+3. Toca cada una de las 3 personas y apunta su número **con código de país, sin `+`, sin espacios
+   y sin guiones**:
    - ❌ `+1 809 123 4567`
    - ✅ `18091234567`
 
-## PASO 3 — Prueba de 2 minutos (5 min) 🔴 NO TE LO SALTES
+## PASO 3 — Prueba de 2 minutos 🔴 NO TE LO SALTES
 
-Esto verifica lo único que puede fallar en silencio: la mención.
+Verifica lo único que puede fallar en silencio: la mención.
 
-1. En `Automation` toca el botón **`+`**.
-2. **Select Contact/Group** > pestaña de **grupos** > elige `Reportes de Incidentes(FINDE)`
-   **de la lista**. No lo escribas a mano: si el nombre no coincide exacto, no envía.
-3. **Message**: escribe `Prueba @18091234567` (usa tu propio número).
-4. **Date & Time**: la hora actual **+ 2 minutos**.
-5. **Repeat**: `Never` / ninguno.
-6. Guarda con `✓`.
-7. **Deja el teléfono desbloqueado y con internet** y espera.
+1. En SKEDit toca **`+`** > **WhatsApp**.
+2. En destinatario, cambia a la pestaña de **grupos** y elige `Reportes de Incidentes(FINDE)`
+   **de la lista**. No lo escribas a mano.
+3. Mensaje: `Prueba @18091234567` (usa tu propio número).
+4. Fecha y hora: **ahora + 2 minutos**. Repetición: ninguna.
+5. Guarda y **deja el teléfono desbloqueado y con internet**.
 
-Resultado esperado: el mensaje llega al grupo y el número aparece **en azul**, con notificación
-directa a esa persona.
+- ✅ Si el número sale **en azul** con notificación → sigue usando `@número`.
+- ❌ Si sale como texto normal → usa el nombre (`@Ana`; se lee pero no notifica), o pásate a la
+  **Opción B**.
 
-- ✅ Si salió azul: perfecto, sigue al PASO 4 usando `@número`.
-- ❌ Si salió como texto normal: tu versión de WhatsApp no convierte el número. Entonces usa el
-  nombre tal cual (`@Ana`) — no notificará, pero se lee igual — o pásate a la **Opción B** de
-  abajo, que sí notifica siempre.
+## PASO 4 — Crear las 6 programaciones (12 min)
 
-## PASO 4 — Crear las 6 programaciones reales (12 min)
-
-En `Automation` > `+`, repite **6 veces** con estos datos. Todo lo demás igual: grupo
-`Reportes de Incidentes(FINDE)`, hora **9:00 AM**, repetición **cada 21 días**.
+Todas al mismo grupo, a las **9:00 AM**, con repetición **cada 3 semanas**
+(en SKEDit: `Repeat` > `Weekly` > intervalo **3**).
 
 | # | Persona | Día | Fecha de inicio |
 |---|---------|-----|-----------------|
@@ -85,30 +88,21 @@ En `Automation` > `+`, repite **6 veces** con estos datos. Todo lo demás igual:
 | 5 | Persona 3 | Sábado | sáb 12 sep 2026 |
 | 6 | Persona 3 | Domingo | dom 13 sep 2026 |
 
-En el campo **Repeat**, busca `Custom` / `Personalizado` y pon **cada 3 semanas** (o cada 21 días).
-
-> **Si el menú `Repeat` solo tiene `Never / Daily / Weekly / Monthly`** y ningún intervalo
-> personalizado: **no uses `Weekly`**, porque no rota. Dos salidas:
-> - Instala **SKEDit** (gratis) que sí permite "cada 3 semanas", y haz ahí las 6 programaciones.
-> - O crea las programaciones como **envío único** (`Never`) para los próximos 3 meses: son 18
->   registros siguiendo el patrón de la tabla sumando 21 días cada vez, y las repones en diciembre.
-
 Resultado: 29–30 ago → Persona 1 · 5–6 sep → Persona 2 · 12–13 sep → Persona 3 ·
 19–20 sep → Persona 1 otra vez. Y así solo, para siempre.
 
 ## PASO 5 — Verificar
 
-1. Vuelve a `Automation` y confirma que ves **las 6 programaciones activas**.
-2. Borra la programación de prueba del PASO 3.
-3. Confirma que el **switch de arriba sigue encendido**.
-4. El sábado 29 a las 9:00 AM, revisa que salió. Si no salió, casi siempre es la batería
-   (vuelve al PASO 1.4).
+1. Confirma que ves **las 6 programaciones activas** en la lista.
+2. **Borra la programación de prueba** del PASO 3.
+3. El sábado 29 a las 9:00 AM revisa que salió. Si no salió, casi siempre es la batería
+   (vuelve al PASO 1.6).
 
 ---
 
 ## Los 6 textos listos para copiar
 
-Reemplaza `@Persona1/2/3` por el número real (`@18091234567`) antes de guardar.
+Reemplaza `@Persona1/2/3` por el número real (`@18091234567`).
 
 **Programaciones 1 y 2 — Persona 1**
 ```
@@ -146,8 +140,8 @@ Si ya lo enviaste, ignora este mensaje 🙏
 
 ## Opción B — Google Calendar (gratis, nunca falla)
 
-Si la app te falla o prefieres no depender de permisos de Accesibilidad. Requiere un toque tuyo,
-pero la mención sí notifica siempre porque la escribes tú.
+Si SKEDit te falla o prefieres no depender del permiso de Accesibilidad. Requiere un toque tuyo,
+pero la mención **siempre** notifica porque la escribes tú.
 
 1. Google Calendar > `+` > evento **sáb 29 ago 2026, 9:00 AM**.
 2. Título: `KPI FINDE — le toca a Persona 1`.
@@ -156,29 +150,33 @@ pero la mención sí notifica siempre porque la escribes tú.
 5. `Notificación` > `Al momento del evento`.
 6. Repite para las otras 5 filas de la tabla del PASO 4.
 
-Cada fin de semana te salta la notificación con el texto listo: copiar, pegar en el grupo,
-escribir el `@` y tocar el nombre para que se ponga azul, enviar. 20 segundos.
+Cada fin de semana te salta la notificación con el texto listo: copiar, pegar, escribir el `@`,
+tocar el nombre para que se ponga azul, enviar. 20 segundos.
 
 ---
 
-## Lo que NO va a funcionar (para que no pierdas tiempo)
+## Lo que NO funciona (verificado, para no perder tiempo)
 
-- **API oficial de WhatsApp (Cloud API / Twilio / 360dialog)**: además de ser de pago,
-  **no permite enviar mensajes a grupos**. Está diseñada para chats 1 a 1 con clientes.
-- **WhatsApp Business**: sus mensajes automáticos (bienvenida, ausencia) solo aplican a chats
-  individuales, no a grupos, y no son programables por fecha.
-- **iPhone**: AutoResponder no existe en iOS, y Atajos puede abrir WhatsApp con el texto
-  preparado pero no puede pulsar "enviar" solo. En iPhone la única vía real es la **Opción B**.
+- **AutoResponder for WA** — no tiene programador de mensajes. Sus `Rules` solo contestan
+  mensajes entrantes, y `Automation` es un puente a Tasker que exige PREMIUM.
+- **MacroDroid** — su acción `WhatsApp Send` no admite grupos, solo contactos individuales.
+  Tampoco envía con la pantalla apagada o el teléfono bloqueado.
+- **API oficial de WhatsApp (Cloud API / Twilio / 360dialog)** — además de ser de pago,
+  **no permite enviar a grupos**. Está diseñada para chats 1 a 1 con clientes.
+- **WhatsApp Business** — sus mensajes automáticos solo aplican a chats individuales y no son
+  programables por fecha.
+- **iPhone** — Atajos puede abrir WhatsApp con el texto preparado pero no puede pulsar "enviar".
+  En iPhone la única vía real es la **Opción B**.
 
 ---
 
 ## Checklist
 
-- [ ] Permiso de Accesibilidad concedido
-- [ ] Batería **sin restricciones** para la app
-- [ ] Inicio automático activado (Xiaomi/Huawei/Oppo/Samsung)
-- [ ] Switch principal de `Automation` encendido
+- [ ] SKEDit instalado y registrado
+- [ ] Permiso de **Accesibilidad** concedido
+- [ ] **"Ask before sending"** apagado
+- [ ] Batería **sin restricciones** + inicio automático
 - [ ] Prueba de 2 minutos hecha y la mención salió azul
-- [ ] 6 programaciones con repetición **cada 21 días**, no `Weekly`
+- [ ] 6 programaciones con repetición **cada 3 semanas**, no semanal
 - [ ] Fechas de inicio escalonadas 1 semana entre personas
 - [ ] Programación de prueba borrada
